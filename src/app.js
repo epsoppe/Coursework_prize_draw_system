@@ -4,28 +4,51 @@ const {
 } = require("./loader/csvLoader");
 
 const {
-    validateParticipants
-} = require("./utils/validator");
+    chooseWinner
+} = require("./lottery/roulette");
 
-const participants =
-    loadParticipantsCSV(
-        "./data/participants.csv"
-    );
+const {
+    spinAnimation
+} = require("./lottery/animation");
 
-try {
+async function main() {
 
-    validateParticipants(participants);
+    const participants =
+        loadParticipantsCSV(
+            "./data/participants.csv"
+        );
 
-    console.log(
-        "Данные корректны!"
-    );
+    try {
 
-    console.log(participants);
+        await spinAnimation(
+            participants
+        );
 
-} catch (error) {
+        const winner =
+            chooseWinner(
+                participants
+            );
 
-    console.error(
-        "Ошибка:",
-        error.message
-    );
+        console.log(
+            "🏆 Победитель:"
+        );
+
+        console.log(
+            winner.name
+        );
+
+        console.log(
+            "📧 Контакт:",
+            winner.contact
+        );
+
+    } catch (error) {
+
+        console.error(
+            "Ошибка:",
+            error.message
+        );
+    }
 }
+
+main();
