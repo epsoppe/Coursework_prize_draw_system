@@ -1,10 +1,16 @@
-async function spinAnimation(participants) {
+const chalk = require("chalk");
 
-    console.log("\n🎲 Запуск розыгрыша...\n");
+async function spinAnimation(participants, winner) {
+
+    console.log(
+    chalk.yellow(
+        "\n🎲 Запуск розыгрыша...\n"
+    )
+);
 
     let delay = 50;
 
-    for (let i = 0; i < 30; i++) {
+    for (let i = 0; i < 25; i++) {
 
         const participant =
             participants[
@@ -14,7 +20,7 @@ async function spinAnimation(participants) {
         process.stdout.write(
             "\r🎡 Кандидат: " +
             participant.name +
-            "                              "
+            "                             "
         );
 
         await new Promise(resolve =>
@@ -24,7 +30,13 @@ async function spinAnimation(participants) {
         delay += 15;
     }
 
-    console.log("\n");
+    process.stdout.write(
+        "\r🎡 Кандидат: " +
+        winner.name +
+        "                             \n"
+    );
+
+    console.log();
 }
 
 module.exports = {
