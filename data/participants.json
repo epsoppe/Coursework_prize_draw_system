@@ -1,0 +1,17 @@
+[
+  {
+    "id": 1,
+    "name": "Егор Протасовский",
+    "contact": "Egor@gmail.ru"
+  },
+  {
+    "id": 2,
+    "name": "Петр Репников",
+    "contact": "petr@gmail.ru"
+  },
+  {
+    "id": 3,
+    "name": "Амир-Санаа Нончат",
+    "contact": "amyr@gmail.ru"
+  }
+]
