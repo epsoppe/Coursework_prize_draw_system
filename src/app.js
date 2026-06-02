@@ -1,10 +1,31 @@
+
 const {
-    loadParticipantsJSON
-} = require("./loader/jsonLoader");
+    loadParticipantsCSV
+} = require("./loader/csvLoader");
+
+const {
+    validateParticipants
+} = require("./utils/validator");
 
 const participants =
-    loadParticipantsJSON(
-        "./data/participants.json"
+    loadParticipantsCSV(
+        "./data/participants.csv"
     );
 
-console.log(participants);
+try {
+
+    validateParticipants(participants);
+
+    console.log(
+        "Данные корректны!"
+    );
+
+    console.log(participants);
+
+} catch (error) {
+
+    console.error(
+        "Ошибка:",
+        error.message
+    );
+}
